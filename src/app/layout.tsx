@@ -28,8 +28,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${display.variable} ${body.variable} ${mono.variable} antialiased`}>{children}</body>
+    // suppressHydrationWarning: browser extensions (e.g. ColorZilla's cz-shortcut-listen)
+    // inject attributes onto <html>/<body> before React hydrates.
+    <html lang="en" suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        className={`${display.variable} ${body.variable} ${mono.variable} antialiased`}
+      >
+        {children}
+      </body>
     </html>
   );
 }
