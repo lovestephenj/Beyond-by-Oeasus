@@ -1,4 +1,4 @@
-# Beyond Platform
+# Beyond-by-Oeasus
 
 Autonomous cybersecurity OS prototype for SMBs — investor-ready product demo with a full branded marketing landing (dark/light themes, Schedule demo) and a fully interactive console.
 
