@@ -45,7 +45,7 @@ Tip: use **Auto-play** in the console header to choreograph the path automatical
 
 ## Architecture notes
 
-- **Stack:** Next.js 15 (App Router), TypeScript, Tailwind CSS 4, Zustand
+- **Stack:** Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Zustand
 - **Simulation engine:** shared client store drives scoring, discovery, scans, incidents, and cross-module updates
 - **Boundary:** high-fidelity product prototype with simulated estate/telemetry — not live SIEM/EDR connectors or real exploit payloads
 
