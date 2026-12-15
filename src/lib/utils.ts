@@ -60,3 +60,10 @@ export function nowLabel(clockMs: number) {
   const d = new Date(clockMs);
   return d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
+
+let idSeq = 0;
+/** Monotonic unique ids — Date.now() alone collides when many events fire in one ms. */
+export function uniqueId(prefix: string) {
+  idSeq += 1;
+  return `${prefix}-${Date.now()}-${idSeq}`;
+}

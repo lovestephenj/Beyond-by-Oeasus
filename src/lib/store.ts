@@ -9,7 +9,7 @@ import type {
   PlatformState,
   ScanPerspective,
 } from "@/lib/types";
-import { clamp, nowLabel } from "@/lib/utils";
+import { clamp, nowLabel, uniqueId } from "@/lib/utils";
 
 type Store = PlatformState & {
   unlockDemo: () => void;
@@ -90,7 +90,7 @@ function applyActionToState(state: PlatformState, action: PlatformAction): Parti
     timeline: [
       ...inc.timeline,
       {
-        id: `te-${action.id}-${Date.now()}`,
+        id: uniqueId(`te-${action.id}`),
         at: nowLabel(state.clockMs),
         agentId: "ag-respond",
         title: action.label,
@@ -106,12 +106,16 @@ function applyActionToState(state: PlatformState, action: PlatformAction): Parti
   }));
 
   const actionsLog = [
-    { id: `log-${action.id}-${Date.now()}`, at: nowLabel(state.clockMs), label: action.label, lane: action.lane },
+    { id: uniqueId(`log-${action.id}`), at: nowLabel(state.clockMs), label: action.label, lane: action.lane },
     ...state.actionsLog,
   ].slice(0, 40);
 
   const agentFeed = [
-    { id: `feed-${Date.now()}`, at: nowLabel(state.clockMs), text: `Responder executed: ${action.label}` },
+    {
+      id: uniqueId("feed"),
+      at: nowLabel(state.clockMs),
+      text: `Responder executed: ${action.label}`,
+    },
     ...state.agentFeed,
   ].slice(0, 40);
 
@@ -137,7 +141,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
       demoUnlocked: true,
       demoEvents: s.demoEvents.map((e) => (e.id === "de-landing" ? { ...e, done: true } : e)),
       agentFeed: [
-        { id: `feed-unlock-${Date.now()}`, at: nowLabel(s.clockMs), text: "Demo unlocked — Beyond agents online for Northstar Commerce." },
+        { id: uniqueId("feed-unlock"), at: nowLabel(s.clockMs), text: "Demo unlocked — Beyond agents online for Northstar Commerce." },
         ...s.agentFeed,
       ],
     })),
@@ -164,7 +168,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
               : a,
           ),
           agentFeed: [
-            { id: `feed-scan-${Date.now()}`, at: nowLabel(state.clockMs), text: "Exposure Analyst: scan complete across human, agentic, and pen-test perspectives." },
+            { id: uniqueId("feed-scan"), at: nowLabel(state.clockMs), text: "Exposure Analyst: scan complete across human, agentic, and pen-test perspectives." },
             ...state.agentFeed,
           ],
           demoEvents: state.demoEvents.map((e) => (e.id === "de-scan" ? { ...e, done: true } : e)),
@@ -209,7 +213,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
           : a,
       ),
       agentFeed: [
-        { id: `feed-start-scan-${Date.now()}`, at: nowLabel(s.clockMs), text: "Exposure scan started — human, agentic, and pen-test lenses engaged." },
+        { id: uniqueId("feed-start-scan"), at: nowLabel(s.clockMs), text: "Exposure scan started — human, agentic, and pen-test lenses engaged." },
         ...s.agentFeed,
       ],
     }));
@@ -222,7 +226,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
       reports: [report, ...s.reports.filter((r) => r.type !== "vuln_remediation")],
       demoEvents: s.demoEvents.map((e) => (e.id === "de-vuln-report" ? { ...e, done: true } : e)),
       agentFeed: [
-        { id: `feed-vuln-${Date.now()}`, at: nowLabel(s.clockMs), text: "Compliance Copilot published vulnerability remediation report." },
+        { id: uniqueId("feed-vuln"), at: nowLabel(s.clockMs), text: "Compliance Copilot published vulnerability remediation report." },
         ...s.agentFeed,
       ],
     });
@@ -239,7 +243,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
         a.role === "quantum_watch" ? { ...a, status: "working" as const, lastAction: "Published CBOM deliverable" } : a,
       ),
       agentFeed: [
-        { id: `feed-cbom-${Date.now()}`, at: nowLabel(s.clockMs), text: "Quantum Watch delivered full Cryptographic Bill of Materials." },
+        { id: uniqueId("feed-cbom"), at: nowLabel(s.clockMs), text: "Quantum Watch delivered full Cryptographic Bill of Materials." },
         ...s.agentFeed,
       ],
     });
@@ -270,7 +274,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
           : a,
       ),
       agentFeed: [
-        { id: `feed-q-${Date.now()}`, at: nowLabel(s.clockMs), text: `Quantum readiness assessment complete — score ${quantumScore}/100.` },
+        { id: uniqueId("feed-q"), at: nowLabel(s.clockMs), text: `Quantum readiness assessment complete — score ${quantumScore}/100.` },
         ...s.agentFeed,
       ],
     });
@@ -298,7 +302,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
             : a,
       ),
       agentFeed: [
-        { id: `feed-disc-${Date.now()}`, at: nowLabel(s.clockMs), text: `NEW VECTOR: ${enriched.name} — auto-assessing Northstar exposure.` },
+        { id: uniqueId("feed-disc"), at: nowLabel(s.clockMs), text: `NEW VECTOR: ${enriched.name} — auto-assessing Northstar exposure.` },
         ...s.agentFeed,
       ],
       incidents: s.incidents.map((inc) =>
@@ -397,7 +401,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
       ),
       demoEvents: s.demoEvents.map((e) => (e.id === "de-tdir" ? { ...e, done: true } : e)),
       agentFeed: [
-        { id: `feed-tdir-${Date.now()}`, at: nowLabel(s.clockMs), text: "TDIR case contained — prevent/defend/minimize playbooks executed." },
+        { id: uniqueId("feed-tdir"), at: nowLabel(s.clockMs), text: "TDIR case contained — prevent/defend/minimize playbooks executed." },
         ...snapshot.agentFeed,
       ],
     });
