@@ -1,5 +1,5 @@
 import type { CryptoAsset, Finding, QuantumBreakdown, ReportDoc } from "@/lib/types";
-import { categoryLabels } from "@/lib/utils";
+import { categoryLabels, uniqueId } from "@/lib/utils";
 import type { AttackVector } from "@/lib/types";
 
 export function buildVulnReport(findings: Finding[], vectors: AttackVector[]): ReportDoc {
@@ -7,7 +7,7 @@ export function buildVulnReport(findings: Finding[], vectors: AttackVector[]): R
   const critical = open.filter((f) => f.severity === "critical").length;
   const high = open.filter((f) => f.severity === "high").length;
   return {
-    id: `rpt-vuln-${Date.now()}`,
+    id: uniqueId("rpt-vuln"),
     type: "vuln_remediation",
     title: "Exposure Scan — Vulnerability & Weak-Spot Remediation Report",
     generatedAt: new Date().toISOString(),
@@ -61,7 +61,7 @@ export function buildCbomReport(assets: CryptoAsset[]): ReportDoc {
   const vulnerable = assets.filter((a) => a.quantumVulnerable);
   const pqReady = assets.filter((a) => a.pqReady);
   return {
-    id: `rpt-cbom-${Date.now()}`,
+    id: uniqueId("rpt-cbom"),
     type: "cbom",
     title: "Cryptographic Bill of Materials (CBOM)",
     generatedAt: new Date().toISOString(),
@@ -103,7 +103,7 @@ export function buildQuantumReport(
   assets: CryptoAsset[],
 ): ReportDoc {
   return {
-    id: `rpt-quantum-${Date.now()}`,
+    id: uniqueId("rpt-quantum"),
     type: "quantum_readiness",
     title: "Quantum Readiness Assessment Report",
     generatedAt: new Date().toISOString(),

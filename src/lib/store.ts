@@ -200,7 +200,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
     const perspectives: ScanPerspective[] = ["human", "agentic", "pentest"];
     set((s) => ({
       scan: {
-        id: `scan-${Date.now()}`,
+        id: uniqueId("scan"),
         status: "running",
         progress: 5,
         perspectives,
@@ -313,7 +313,7 @@ export const usePlatformStore = create<Store>((set, get) => ({
               timeline: [
                 ...inc.timeline,
                 {
-                  id: `te-disc-${Date.now()}`,
+                  id: uniqueId("te-disc"),
                   at: nowLabel(s.clockMs),
                   agentId: "ag-scout",
                   title: "Newly discovered vector linked",
