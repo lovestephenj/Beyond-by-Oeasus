@@ -1,6 +1,6 @@
 # Beyond Platform
 
-Autonomous cybersecurity OS prototype for SMBs — investor-ready product demo with a light branded landing and a fully interactive console.
+Autonomous cybersecurity OS prototype for SMBs — investor-ready product demo with a full branded marketing landing (dark/light themes, Schedule demo) and a fully interactive console.
 
 Beyond simulates a digital security workforce that monitors **current/emerging attack vectors**, runs **multi-perspective exposure scans**, executes **autonomous TDIR**, and delivers **CBOM** plus **quantum readiness** reports.
 
@@ -15,7 +15,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Investor demo walkthrough (~3–4 minutes)
 
-1. **Landing (`/`)** — Brand + vision; click **Enter live demo**.
+1. **Landing (`/`)** — Full marketing entry; toggle dark/light, **Schedule demo**, or **Enter live demo**.
 2. **Demo gate (`/demo`)** — Unlock the Northstar Commerce simulation.
 3. **Command center** — Review org risk, imminent vectors, quantum score, agent feed.
 4. **Scans** — Run a full exposure scan (human / agentic / pen-test). Generate the **vulnerability remediation report**.
@@ -30,7 +30,7 @@ Tip: use **Auto-play** in the console header to choreograph the path automatical
 
 | Route | Capability |
 |-------|------------|
-| `/` | Light marketing entry |
+| `/` | Full marketing landing (theme switch + schedule demo) |
 | `/demo` | Demo unlock |
 | `/console` | Command center |
 | `/console/vectors` | Attack Vector Intelligence |

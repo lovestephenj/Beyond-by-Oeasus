@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { DemoClock } from "@/components/console/DemoClock";
+import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { usePlatformStore } from "@/lib/store";
@@ -96,6 +97,7 @@ export function ConsoleShell({ children }: { children: React.ReactNode }) {
             <div className={cn("rounded-md border border-border px-2 py-1 text-xs", scoreTone(100 - quantumScore))}>
               Quantum readiness {quantumScore}
             </div>
+            <ThemeSwitch />
             <Button size="sm" variant={autoPlay ? "primary" : "secondary"} onClick={() => setAutoPlay(!autoPlay)}>
               {autoPlay ? "Auto-play on" : "Auto-play"}
             </Button>
